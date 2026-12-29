@@ -1,0 +1,384 @@
+/*cONFIGURAÇÕES GERAIS*/
+*{
+    margin:0;
+    padding:0;
+    box-sizing: border-box;
+}
+
+body{
+    background-color: #11100f;
+    font-family: 'Playfair Display', serif;
+    color: #F1EBDD;
+}
+
+/*CABEÇALHO*/
+
+.cabecalho{
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 20px 5%;
+    gap: 20px;
+    background-color: #11100F;
+    border-bottom: 1px solid #C9A44B;
+    position: relative;
+    z-index: 10;
+}
+
+/*LOGO*/
+.logo h2{
+    font-size: 26px;
+    font-weight:600;
+    color:#C9A44B;
+    white-space: nowrap;
+    font-family: 'bebas neue', serif;
+    font-style: italic;
+}
+
+/*MENU*/
+.menu{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+}
+
+.menu a{
+    color: #F1EBDD;
+    text-decoration: none;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+/*BOTÃO DE  AGWENDAMENTO*/
+
+.agendamento{
+    justify-self: end;
+}
+
+.agendamento a{
+    display: inline-block;
+    background-color:#C9A44B;
+    color:#11100F;
+    padding: 12px 20px;
+    text-decoration: none;
+    font-size:13px;
+    white-space: nowrap;
+}
+
+/*SEÇÃO PRINCIPAL HERO  */
+.hero{
+    width: 100%;
+    min-height: 550px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 60px 8%;
+    gap: 40px;
+}
+/*CONTEÚDO*/
+.hero-conteudo{
+    max-width: 500px;
+}
+.hero-conteudo h1{
+    font-family: 'Playfair Display', serif;
+    font-size:68px;
+    line-height: 1.15;
+    font-weight:700;
+    color:#C9A44B;
+    margin-bottom: 25px;
+}
+.hero-conteudo p{
+    font-size: 16px;
+    line-height: 1.7;
+    color: #F1EBDD;
+    margin-bottom: 30px;
+}
+/*BOTÃO*/
+.botao-hero{
+    display: inline-block;
+    background-color: #C9A44B;
+    color: #11100F;
+    padding:15px 30px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    border-radius:3px;
+    transition: all 0.3s ease;
+}
+.botao-hero:hover{
+    background-color: #E0BD70;
+    transform: translateY(-3px);
+}
+
+/*ESPAÇO dA IMAGEM*/
+.hero-imagem{
+    width: 100%;
+    height: 400px;
+    background-color: #24211D;
+    border: 1px solid #C9A44B;
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+.hero-imagem img{
+    width:100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display:block;
+}
+
+/*SEÇÃO DE SERVIÇOS*/
+
+.servicos{
+    padding: 80px 8%;
+    text-align: center;
+}
+
+.servicos-titulo h2{
+    font-size: 38px;
+    color: #C9A44B;
+    margin-bottom: 12px;
+}
+
+.servicos-titulo p{
+    font-size: 15px;
+    color: #F1EBDD;
+    margin-bottom: 45px;
+}
+
+.servicos-container{
+    display: flex;
+    overflow-x: hidden;
+    gap: 25px;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    padding: 10px 2px 20px;
+}
+
+.servico-card{
+   flex: 0 0 calc((100% - 50px) / 3);
+   scroll-snap-align: start;
+    background-color: #1B1916;
+    border: 1px solid rgba(201, 164, 75,0.35);
+    padding: 35px 20px;
+    border-radius: 5px;
+    transition: 0.3s;
+    min-width: 0;
+}
+
+/*PADRONIZAÇÃO DAS FOTOS DOS SERVIÇOS*/
+.servico-card img{
+    width: 100%;
+    height: 280px;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+    background-color: #11100f;
+    border-radius: 4px;
+    margin-bottom: 20px
+}
+
+.servico-card:hover{
+    border-color: #C9A44B;
+    transform: translateY(-5px);
+}
+
+.servico-card h3{
+    font-size: 21px;
+    color: #C9A44B;
+    margin-bottom: 15px;
+}
+
+.servico-card p{
+    font-size: 14px;
+    color: #F1EBDD;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.servico-card span{
+    font-size: 20px;
+    font-weight: bold;
+    color: #C9A44B;
+}
+/*SEÇÃO SOBRE*/
+.sobre{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+    padding: 80px 8%;
+    background-color: #1B1916;
+}
+.sobre-imagem{
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+    border: 1px solid #C9A44B;
+    border-radius: 5px;
+}
+.sobre-imagem img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.sobre-conteudo h2{
+    font-size: 38px;
+    line-height: 1.3;
+    color: #C9A44B;
+    margin-bottom: 25px;
+}
+.sobre-conteudo p{
+    font-size: 16px;
+    line-height: 1.9;
+    color: #F1EBDD;
+}
+
+/*BOTÕES CARROSSEL*/
+.carrossel-servico{
+    position: relative;
+    width:100%
+}
+.carrossel-servico img{
+    width: 100%;
+    display: block;
+}
+.seta-carrossel {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+
+    background: rgba(17, 16, 15, 0.8);
+    color: #C9A44B;
+
+    border: 1px solid #C9A44B;
+    border-radius: 50%;
+
+    width: 35px;
+    height: 35px;
+
+    cursor: pointer;
+}
+.seta-carrossel.anterior{
+    left: 10px;
+}
+.seta-carrossel.proximo{
+    right: 10px;
+}
+
+/*BOTÕES CARROSSEL CARDS*/
+
+.servicos-wrapper{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.seta-servicos{
+    background-color: #1B1916;
+    color: #C9A44B;
+    border: 1px solid #C9A44B;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    flex-shrink: 0;
+    font-size: 18px;
+    transition: 0.3s
+}
+.seta-servicos:hover{
+ background:#C9A44B;
+ color: #11100f;
+}
+.seta-servicos:disabled{
+    opacity: 0.3;
+    cursor: not-allowed;
+    background-color: #1B1916;
+    color: #777;
+    border-color: #777;
+}
+
+
+@media(min-width: 601px) and (max-width: 900px){
+    .servico-card{
+        flex: 0 0 calc((100% - 25px) / 2);
+    }
+}
+
+
+/*RESPONSIVIDADE CELULARES*/
+@media (max-width: 600px){
+    .cabecalho{
+        grid-template-columns: 1fr auto;
+        gap: 20px 10px;
+        padding: 20px 5%;
+    }
+
+    .logo h2{
+        font-size: 17px;
+    }
+
+    .agendamento a{
+        padding: 10px 12px;
+        font-size: 11px;
+    }
+
+    .menu{
+        grid-column: 1 / -1;
+        grid-row: 2;
+        display: flex;
+        justify-content: space-between;
+        align-items:center;
+        flex-wrap: wrap;
+        gap: 12px;
+        width: 100%;
+    }
+
+    .menu a{
+        font-size: 12px;
+    }
+    .hero{
+        grid-template-columns: 1fr;
+        padding: 40px 5%;
+        gap: 30px;
+    }
+    .hero-conteudo h1{
+        font-size: 38px;
+    }
+    .hero-imagem{
+        width: 100%;
+        height: 280px;
+        min-height: unset;
+    }
+    .hero-imagem img{
+        width: 100%;
+        height: 100%;
+         object-fit: cover;
+        object-position: center;
+        display: block;
+    }
+    .sobre{
+        grid-template-columns: 1fr;
+        padding: 40px 5%;
+        gap: 30px;
+    }
+    .sobre-imagem{
+        height: 300px;
+    }
+    .sobre-conteudo h2{
+        font-size: 28px;
+        font-family: 'Playfair Display', serif;
+    }
+    .sobre p{
+        font-family: 'Playfair Display', serif;
+    }
+
+    .servico-card{
+        flex: 0 0 85%;
+    }
+}
