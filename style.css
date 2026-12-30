@@ -304,6 +304,26 @@ body{
 }
 
 
+.indicadores-fotos{
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 12px 0 18px;
+}
+.ponto-foto{
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #777;
+    transition: background 0.2s, transform 0.2s;
+}
+.ponto-foto.ativo{
+    background: #C9A44B;
+    transform: scale(1.2);
+}
+
+
 @media(min-width: 601px) and (max-width: 900px){
     .servico-card{
         flex: 0 0 calc((100% - 25px) / 2);
@@ -378,7 +398,50 @@ body{
         font-family: 'Playfair Display', serif;
     }
 
-    .servico-card{
-        flex: 0 0 85%;
+    .servicos{
+       padding: 50px 0;
     }
-}
+    .servicos-titulo{
+        padding: 0 5%;
+    }
+    .servicos-container{
+        overflow-x: auto;
+        overflow-y: hidden;
+        gap: 15px;
+        padding: 10px 5% 25px;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+    .servicos-container::-webkit-scrollbar{
+        display: none;
+    }
+    .servico-card{
+        flex: 0 0 90%;
+        scroll-snap-align: center;
+        padding: 20px 15px;
+        transform: none;
+    }
+    .servico-card:hover{
+        transform: none;
+    }
+    }
+    .servicos-wrapper{
+        gap: 0;
+    }
+    .servicos-container{
+        flex: 1;
+        min-width: 0;
+    }
+    .anterior-servicos,
+    .proximo-servicos{
+        display:none;
+    }
+    .seta-carrossel.anterior{
+    left: -5px;
+    }
+
+    .seta-carrossel.proximo{
+        right: -5px;
+    }

@@ -1,52 +1,90 @@
-
 const carrosseis = document.querySelectorAll(".carrossel-servico");
 
-carrosseis.forEach(function(carrossel) {
+carrosseis.forEach(function(carrossel){
 
     const imagens = carrossel.querySelectorAll("img");
     const anterior = carrossel.querySelector(".anterior");
-    const proximo = carrossel.querySelector(".proximo");
+    const proximo =carrossel.querySelector(".proximo");
 
     let imagemAtual = 0;
+    let inicioToque = 0;
+    let fimToque = 0;
 
-    // Exibe somente a primeira imagem
-    imagens.forEach(function(imagem, indice) {
+    //Indicadores das fotos
+    const indicadores = document.createElement("div");
+    indicadores.classList.add("indicadores-fotos");
+
+    imagens.forEach(function(imagem, indice){
         imagem.style.display = indice === 0 ? "block" : "none";
-    });
 
-    function trocarImagem(direcao) {
+        const ponto = document.createElement("span");
+        ponto.classList.add("ponto-foto");
 
-        imagens[imagemAtual].style.display = "none";
-
-        imagemAtual += direcao;
-
-        if (imagemAtual >= imagens.length) {
-            imagemAtual = 0;
+        if (indice === 0){
+            ponto.classList.add("ativo");
         }
+        indicadores.appendChild(ponto);
+});
+carrossel.appendChild(indicadores);
 
-        if (imagemAtual < 0) {
-            imagemAtual = imagens.length - 1;
-        }
+const pontos = indicadores.querySelectorAll(".ponto-foto");
 
-        imagens[imagemAtual].style.display = "block";
+function trocarImagem(direcao){
+
+    if(imagens.length <= 1)return;
+
+    imagens[imagemAtual].style.display = "none";
+    pontos[imagemAtual].classList.remove("ativo");
+
+    imagemAtual += direcao;
+
+    if (imagemAtual >= imagens.length){
+        imagemAtual = 0;
     }
 
-    // Navegação pelas setas
-    proximo.addEventListener("click", function() {
-        trocarImagem(1);
-    });
+    if (imagemAtual < 0){
+        imagemAtual = imagens.length - 1;
+    }
 
-    anterior.addEventListener("click", function() {
-        trocarImagem(-1);
-    });
+    imagens[imagemAtual].style.display = "block";
+    pontos[imagemAtual].classList.add("ativo");
+}
+//Navegação pelas setas
+    if (proximo){
+        proximo.addEventListener("click", function(){
+            trocarImagem(1);
+        });
+    }
 
-    // Troca automática
-    if (imagens.length > 1) {
-        setInterval(function() {
+    if (anterior){
+        anterior.addEventListener("click", function(){
+            trocarImagem(-1);
+        });
+}
+
+//Detectar gesto de deslizar no celular
+carrossel.addEventListener("touchstart", function(event){
+    inicioToque = event.changedTouches[0].screenX;
+}, {passive: true});
+
+carrossel.addEventListener("touchend", function(event){
+    fimToque = event.changedTouches[0].screenX;
+
+    const distancia = fimToque - inicioToque;
+
+    if (Math.abs(distancia) > 50){
+        trocarImagem(distancia < 0? 1 : -1);
+    }
+
+}, {passive:true});
+
+//Troca automática
+
+    if(imagens.length > 1){
+        setInterval(function(){
             trocarImagem(1);
         }, 4000);
     }
-
 });
 
 const containerServicos = document.querySelector(".servicos-container");
