@@ -302,8 +302,6 @@ body{
     color: #777;
     border-color: #777;
 }
-
-
 .indicadores-fotos{
     display:flex;
     justify-content: center;
@@ -322,15 +320,87 @@ body{
     background: #C9A44B;
     transform: scale(1.2);
 }
+.lista-servicos{
+list-style: disc;
+padding-left: 20px;
+margin: 10px 0;
+text-align: left;
+}
 
+/*Footer*/
+.contato{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    padding: 20px 5%;
+    background-color: #11100f;
+    border-top: 1px solid #C9A44B
+}
+.contato a{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #C9A44B;
+    text-decoration: none;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+.contato a:hover{
+color: #F1EBDD;
+transform: scale(1.15);
+}
+.contato h2{
+    color: #C9A44B;
+    font-family: 'playfair display', serif;
+    font-size: 20px;
+    margin: 0;
+}
+.instagram,
+.whatsapp,
+.endereco
+{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.instagram p,
+.whatsapp p,
+.endereco p{
+    margin: 0;
+}
+.endereco svg{
+    flex-shrink: 0;
+}
+.contato-links{
+    display:flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+.contato p{
+    margin: 0;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 15px;
+    color: #C9A44B;
+}
+.endereco {
+    color:#C9A44B;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap:25px;
+}
+.contato-links p{
+    margin: 0;
+}
 
 @media(min-width: 601px) and (max-width: 900px){
     .servico-card{
         flex: 0 0 calc((100% - 25px) / 2);
     }
 }
-
-
 /*RESPONSIVIDADE CELULARES*/
 @media (max-width: 600px){
     .cabecalho{
@@ -425,8 +495,7 @@ body{
     }
     .servico-card:hover{
         transform: none;
-    }
-    }
+    }  
     .servicos-wrapper{
         gap: 0;
     }
@@ -444,4 +513,4 @@ body{
 
     .seta-carrossel.proximo{
         right: -5px;
-    }
+    }}
